@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Social Worker Month</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#f3c6ff,#c6e7ff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+button{
+    padding:20px 40px;
+    font-size:24px;
+    border:none;
+    border-radius:15px;
+    background:#7b2cbf;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#message{
+    display:none;
+    font-size:34px;
+    color:#4a148c;
+    font-weight:bold;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:24px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+<button onclick="openMessage()">Open Me 💌</button>
+</div>
+
+<div id="message">
+I AM PROUD OF YOU, NONHLANHLA NDABA! 💜<br><br>
+HAPPY SOCIAL WORKER MONTH! ❤️
+</div>
+
+<script>
+function openMessage(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("message").style.display="block";
+    setInterval(createHeart,400);
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+}
+</script>
+
+</body>
+</html>
